@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "SpringBootJournal",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

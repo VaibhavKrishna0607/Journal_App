@@ -1,0 +1,19 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8080/journal
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "id":3,
+    "title":"boo",
+    "content":":("
+  }
+}

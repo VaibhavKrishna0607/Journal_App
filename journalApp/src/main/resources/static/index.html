@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal App - API Tester</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📖 Journal App API Tester</h1>
+        <p>Test the Journal App REST API endpoints directly from this interface.</p>
+        
+        <div class="search-section">
+            <h2>🔍 Search Entries</h2>
+            <div class="search-controls">
+                <div class="form-group">
+                    <label for="searchTitle">Search by Title:</label>
+                    <input type="text" id="searchTitle" placeholder="Enter title keyword">
+                </div>
+                <div class="form-group">
+                    <label for="searchMood">Search by Mood:</label>
+                    <select id="searchMood">
+                        <option value="">Select mood</option>
+                        <option value="Happy">Happy</option>
+                        <option value="Sad">Sad</option>
+                        <option value="Excited">Excited</option>
+                        <option value="Motivated">Motivated</option>
+                        <option value="Curious">Curious</option>
+                    </select>
+                </div>
+                <button onclick="searchEntries()">Search</button>
+                <button onclick="loadAllEntries()">Show All</button>
+            </div>
+        </div>
+
+        <h2>📝 Create New Entry</h2>
+        <form id="entryForm">
+            <div class="form-group">
+                <label for="title">Title:</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="content">Content:</label>
+                <textarea id="content" name="content" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="mood">Mood:</label>
+                <select id="mood" name="mood">
+                    <option value="Happy">Happy</option>
+                    <option value="Sad">Sad</option>
+                    <option value="Excited">Excited</option>
+                    <option value="Motivated">Motivated</option>
+                    <option value="Curious">Curious</option>
+                    <option value="Calm">Calm</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="weather">Weather:</label>
+                <select id="weather" name="weather">
+                    <option value="Sunny">Sunny</option>
+                    <option value="Cloudy">Cloudy</option>
+                    <option value="Rainy">Rainy</option>
+                    <option value="Clear">Clear</option>
+                    <option value="Snowy">Snowy</option>
+                </select>
+            </div>
+            <button type="submit">Create Entry</button>
+        </form>
+
+        <h2>📋 Journal Entries</h2>
+        <div id="entriesList" class="entries-list">
+            <p>Loading entries...</p>
+        </div>
+
+        <div id="response" class="response" style="display: none;"></div>
+    </div>
+
+    <script src="./app.js" defer></script>
+</body>
+</html>
