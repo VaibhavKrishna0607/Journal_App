@@ -1,5 +1,6 @@
 package com.vaibh.journalApp.controller;
 
+import com.vaibh.journalApp.config.SecurityConfig;
 import com.vaibh.journalApp.dto.JournalEntryRequest;
 import com.vaibh.journalApp.entity.JournalEntry;
 import com.vaibh.journalApp.service.JournalEntryService;
@@ -8,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -22,6 +24,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(JournalEntryController.class)
+@Import(SecurityConfig.class)
 class JournalEntryControllerTest {
 
     @Autowired
